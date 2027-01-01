@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens: navy, electric blue, white ---------- */
+@theme {
+  --color-ink: #040a1f;          /* page background */
+  --color-brand: #1f4ff0;        /* primary blue: headings, buttons, accents */
+  --color-brand-deep: #0a1f66;   /* image placeholders */
+  --color-sky: #5cc8ff;          /* light accent */
+  --color-muted: #47577f;        /* body copy on light glass */
+  --color-prism-ink: #171b49;    /* hero prism shadow tone */
+  --color-copy: #3e46ae;         /* main text colour: headings, labels, button text */
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-anton);
+  --font-script: var(--font-brush);
+
+  --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 16px;
+}
+
+body {
+  /* white page with a faint cool tint; static, so it costs nothing while scrolling */
+  background: linear-gradient(180deg, #ffffff 0%, #f3f7ff 55%, #eaf1ff 100%) #ffffff;
+  color: var(--color-copy);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: #fff;
+}
+
+/* Soft drop shadow for the top-level panels only (not panes nested inside cards) */
+main > section,
+main > div > section,
+main > div > div > article {
+  box-shadow: 0 24px 60px -28px rgb(20 50 160 / 0.35);
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .script {
+    font-family: var(--font-script);
+    text-transform: none;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .photo-mono {
+    filter: grayscale(1) contrast(1.06);
+  }
+
+  /* Blue glass: sheen + light edge drawn as static gradients (no live blur, so no scroll cost) */
+  .glass-blue {
+    background:
+      radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0) 55%),
+      linear-gradient(140deg, #222868, #171b49 55%, #11143a);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  }
+
+  /* Blue cards sitting inside white panels get a soft lift */
+  .glass-light .glass-blue {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 16px 36px -18px rgb(23 27 73 / 0.6);
+  }
+
+  /* White glass: bright, faintly blue-tinted, with a crisp edge */
+  .glass-light {
+    background:
+      radial-gradient(120% 90% at 0% 0%, #ffffff, rgb(255 255 255 / 0) 60%),
+      linear-gradient(160deg, #f8fbff, #e7efff);
+    border: 1px solid rgb(31 79 240 / 0.12);
+    box-shadow: inset 0 1px 0 #fff;
+  }
+}
+
+/* Process timeline playhead: one compositor-only transform loop */
+.playhead {
+  animation: playhead 9s linear infinite;
+}
+@keyframes playhead {
+  from { transform: translateX(0); }
+  to   { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playhead {
+    animation: none;
+    transform: translateX(38%);
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
